@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas With Love</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* ===== PAGES ===== */
+.page{
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#8b0000,#ff4d4d);
+}
+
+#page1{display:flex;}
+#page2:target,
+#page3:target,
+#page4:target{display:flex;}
+#page2:target ~ #page1,
+#page3:target ~ #page1,
+#page4:target ~ #page1{display:none;}
+
+/* ===== CARD ===== */
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:360px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+    z-index:2;
+}
+
+h1{color:#b30000;}
+p{color:#333;line-height:1.7;font-size:16px;}
+
+/* ===== BUTTON ===== */
+.btn{
+    display:inline-block;
+    margin:15px 8px 0;
+    padding:12px 26px;
+    background:#b30000;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+.btn:hover{background:#800000;}
+
+/* ===== SNOW ===== */
+.snow::before,
+.snow::after{
+    content:"";
+    position:absolute;
+    top:-100%;
+    left:0;right:0;bottom:0;
+    background-image:
+        radial-gradient(4px 4px at 30px 40px,white,transparent),
+        radial-gradient(3px 3px at 120px 90px,white,transparent),
+        radial-gradient(2px 2px at 240px 150px,white,transparent),
+        radial-gradient(4px 4px at 360px 60px,white,transparent),
+        radial-gradient(3px 3px at 480px 180px,white,transparent);
+    background-size:600px 600px;
+    animation:snow 12s linear infinite;
+    opacity:0.7;
+}
+.snow::after{animation-duration:18s;opacity:0.4;}
+
+@keyframes snow{
+    from{transform:translateY(0);}
+    to{transform:translateY(100%);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="snow"></div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div class="card">
+        <h1>🎄 Merry Christmas 🎄</h1>
+        <p>Welcome to a special Christmas message filled with love ❤️</p>
+        <a href="#page2" class="btn">Next 🎁</a>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="card">
+        <h1>❤️ Christmas Wishes </h1>
+        <p>
+            May your Christmas be bright,  
+            peaceful, and full of happiness.  
+            May love surround you always 🎄✨
+        </p>
+        <a href="#page1" class="btn">⬅ Back</a>
+        <a href="#page3" class="btn">Next ➡</a>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="card">
+        <h1>🌟 Love & Blessings 🌟</h1>
+        <p>
+            May God bless you with good health,  
+            success, and endless smiles.  
+            
+        </p>
+        <a href="#page2" class="btn">⬅ Back</a>
+        <a href="#page4" class="btn">Next ➡</a>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <div class="card">
+        <h1>🎅 Thank You 🎅</h1>
+        <p>
+            Merry Christmas and Happy New Year!  
+            May the coming year bring joy and love 🌟
+        </p>
+        <p><strong>With love,</strong><br>Matha ❤️</p>
+        <a href="#page1" class="btn">🏠 Home</a>
+    </div>
+</div>
+
+</body>
+</html>
